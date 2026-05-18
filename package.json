@@ -1,0 +1,14 @@
+{
+  "name": "projectmanagement",
+  "version": "1.0.0",
+  "description": "project management application",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "Art",
+  "license": "ISC",
+  "devDependencies": {
+    "prettier": "3.8.3"
+  }
+}
