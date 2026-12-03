@@ -148,7 +148,7 @@ const addProjectMember = asyncHandler(async (req, res) => {
         }
     )
 
-    return res.status(200).json(new ApiResponse(200, member, "Project member added successfully"))
+    return res.status(200).json(new ApiResponse(200, member, "Project member added successfully."))
 })
 
 const listProjectMembers = asyncHandler(async (req, res) => {
@@ -205,7 +205,7 @@ const deleteProjectMember = asyncHandler(async (req, res) => {
     const { userId } = req.body;
 
     if (!userId) {
-        throw new ApiError(400, "User ID is required")
+        throw new ApiError(400, "User ID is required, please provide a valid user ID")
     }
 
     const deletedMember = await ProjectMembers.findByIdAndDelete(
@@ -213,9 +213,9 @@ const deleteProjectMember = asyncHandler(async (req, res) => {
     )
 
     if (!deletedMember) {
-        throw new ApiError(404, "Project member not found")
+        throw new ApiError(404, "Project member not found, please check the user ID and project ID")
     }
-    return res.status(200).json(new ApiResponse(200, deletedMember, "Project member deleted successfully"))
+    return res.status(200).json(new ApiResponse(200, deletedMember, "Project member deleted successfully."))
 })
 
 const updateProjectMemberRole = asyncHandler(async (req, res) => {
@@ -232,7 +232,7 @@ const updateProjectMemberRole = asyncHandler(async (req, res) => {
     })
 
     if (!projectMember) {
-        throw new ApiError(404, "Project member not found")
+        throw new ApiError(404, "Project member not found, please check the user ID and project ID")
     }
 
     projectMember = await ProjectMembers.findByIdAndUpdate(
@@ -246,7 +246,7 @@ const updateProjectMemberRole = asyncHandler(async (req, res) => {
     )
 
     if (!projectMember) {
-        throw new ApiError(404, "Project member not found")
+        throw new ApiError(404, "Project member not found, please check the user ID and project ID")
     }
 
     return res.status(200).json(new ApiResponse(200, projectMember, "Project member role updated successfully"))
