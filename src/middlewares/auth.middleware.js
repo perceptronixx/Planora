@@ -1,4 +1,5 @@
 import { User } from "../models/user.models.js";
+import ProjectMembers from "../models/projectmembers.models.js";
 import { asyncHandler } from "../utils/async-handler.js";
 import { ApiError } from "../utils/api-error.js";
 import jwt from "jsonwebtoken";
@@ -24,3 +25,32 @@ export const verifyJWT = asyncHandler(async(req, res, next) => {
         throw new ApiError("Invalid access token", error)
     }
 });
+
+export const validateProjectPermission = (roles = []) =>
+    asyncHandler(async (req, res, next) => {
+        console.log("middleware hit, params:", req.params);
+        const { projectId } = req.params;
+
+        if (!projectId) {
+            throw new ApiError(400, "Project ID is required");
+        }
+
+        const project = await ProjectMembers.findOne({
+            projectId,
+            userId: req.user._id,
+        });
+
+        if (!project) {
+            throw new ApiError(403, "You are not a member of this project");
+        }
+
+        const givenRole = project?.role;
+
+        req.user.role = givenRole;
+
+        if (!roles.includes(givenRole)) {
+            throw new ApiError(403, "You do not have permission to perform this action");
+        }
+
+        next();
+    });
