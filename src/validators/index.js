@@ -1,5 +1,6 @@
 import { body } from "express-validator";
 // import { errorMonitor } from "nodemailer";
+import { AvailableUserRole } from "../utils/constants.js";
 
 const userRegistervalidator = () => {
     return [
@@ -36,4 +37,18 @@ const userResetPasswordValidator = () => {
     ]
 };
 
-export { userRegistervalidator, userLoginValidator, userChangeCurrentPasswordValidator, userForgotPasswordValidator, userResetPasswordValidator };
+const projectValidator = () => {
+    return [
+        body("name").notEmpty().withMessage("Project name is required"),
+        body("description").optional().trim()
+    ]
+}
+
+const addProjectMemberValidator = () => {
+    return [
+        body("email").trim().notEmpty().withMessage("Email is required").isEmail().withMessage("email is not valid, please provide a valid email address"),
+        body("role").notEmpty().withMessage("role is requires").isIn(AvailableUserRole).withMessage(`role must be one of the following: ${AvailableUserRole.join(", ")}`)
+    ]
+}
+
+export { userRegistervalidator, userLoginValidator, userChangeCurrentPasswordValidator, userForgotPasswordValidator, userResetPasswordValidator, projectValidator, addProjectMemberValidator};
