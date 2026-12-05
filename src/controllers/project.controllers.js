@@ -70,7 +70,7 @@ const getProjectById = asyncHandler(async (req, res) => {
     return res.status(200).json(new ApiResponse(200, project, "Project fetched successfully"))
 })
 
-const createproject = asyncHandler(async (req, res) => {
+const createProject = asyncHandler(async (req, res) => {
     const {name, description} = req.body;
 
     const project = await Project.create({
@@ -255,7 +255,7 @@ const updateProjectMemberRole = asyncHandler(async (req, res) => {
 export {
     getProjects,
     getProjectById,
-    createproject,
+    createProject,
     updateProject,
     deleteProject,
     addProjectMember,
