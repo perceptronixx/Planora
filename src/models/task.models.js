@@ -3,7 +3,7 @@ import { AvailableTaskStatuses, TaskStatusEnum } from "../utils/constants.js";
 
 const taskSchema = new Schema({
     title: {
-        type: string,
+        type: String,
         required: true,
         trim: true,
         index: true
@@ -40,6 +40,6 @@ const taskSchema = new Schema({
     }
 }, {timestamps: true})
 
-const Task = mongooose.model("Task", taskSchema);
+const Task = mongoose.model("Task", taskSchema);
 
 export default Task;
