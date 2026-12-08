@@ -51,7 +51,7 @@ const createTask = asyncHandler(async (req, res) => {
         assignedBy: new mongoose.Types.ObjectId(req.user._id),
         attachment
     })
-    res.status(201).json(201, "Task is created successfully");
+    res.status(201).json(201, new ApiResponse(task, "Task is created successfully"));
 });
 
 const getTaskById = asyncHandler(async (req, res) => {
@@ -126,7 +126,7 @@ const getTaskById = asyncHandler(async (req, res) => {
     if (!task || task.length === 0) {
         throw new ApiError(403, "Task is not found")
     }
-    res.status(203).json(203, "Task fetched successfully");
+    res.status(203).json(203, new ApiResponse(task, "Task fetched successfully"));
 });
 
 const updateTask = asyncHandler(async (req, res) => {
@@ -184,7 +184,6 @@ const deletetask = asyncHandler(async (req, res) => {
         throw new ApiError(404, "Task not found");
     }
 
-    // Remove all subtasks that belonged to this task
     await SubTask.deleteMany({ task: task._id });
 
     return res
